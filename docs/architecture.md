@@ -30,20 +30,25 @@ OctoFit Tracker is a three-tier application for a school fitness program. The st
 
 Record your plan here before editing code.
 
-- Presentation tier decision:
-- Logic tier decision:
-- Data tier decision:
-- Activity tracking approach:
-- Team management approach:
-- Leaderboard approach:
-- Workout suggestions approach:
+- Presentation tier decision: Use React 19 components and routing with the shared API client, keeping request and loading/error/empty presentation concerns in the frontend.
+- Logic tier decision: Keep Express routes thin and put validation, reference checks, aggregation, and workout selection in TypeScript services.
+- Data tier decision: Use Mongoose schemas for all entities and idempotent seed upserts that preserve unrelated application records.
+- Activity tracking approach: Validate and resolve user/team ObjectIds and existing records, then create activities with computed positive points and an occurrence timestamp.
+- Team management approach: Require team names and mascots, default the members array to empty, and preserve submitted members while serving list/create APIs.
+- Leaderboard approach: Aggregate activity points by team, sort descending, and assign one-based ranks to each team entry.
+- Workout suggestions approach: Find the seeded user by email, select workouts matching their goal or recent activity type, and return a deliberate 4xx for unknown emails.
 
 ## Test plan
 
 Record the commands you run and what each failure means.
 
 - Data-tier command: `npm run test:data --prefix octofit-tracker/backend`
+  - A failure means Mongoose validation, model relationships, seed fixtures, or idempotent seeding is incomplete.
 - API command: `npm run test:api --prefix octofit-tracker/backend`
+  - A failure means activity/team validation, leaderboard aggregation, or personalized workout behavior needs implementation or correction.
 - Frontend command: `npm test --prefix octofit-tracker/frontend`
+  - A failure means a route is not rendering API data or its loading, empty, error, or shared-client behavior is incomplete.
 - Backend build command: `npm run build --prefix octofit-tracker/backend`
+  - A failure means the TypeScript API implementation is not type-safe or buildable.
 - Frontend build command: `npm run build --prefix octofit-tracker/frontend`
+  - A failure means the React/Vite implementation is not type-safe or buildable.
